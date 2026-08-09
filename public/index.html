@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web 4.0 Agent Gateway — Pay-Per-Use AI Web Scraping on Base USDC</title>
+  <meta name="description" content="The premier x402 v2 & EIP-3009 payment gateway for autonomous AI agents. Monetize web scraping and JIT micro-APIs with $0.02 USDC instant settlement on Base.">
+  
+  <!-- OpenGraph / Twitter Cards -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://web4-agent-gateway-production.up.railway.app">
+  <meta property="og:title" content="Web 4.0 Agent Gateway — Autonomous Machine Economy">
+  <meta property="og:description" content="Pay-per-use web scraping & micro-APIs for AI agents powered by Base USDC & x402 v2 protocol.">
+  <meta property="og:image" content="images/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #0b0f19;
+      --bg-card: rgba(18, 24, 38, 0.75);
+      --bg-card-hover: rgba(25, 34, 54, 0.85);
+      --primary-cyan: #06b6d4;
+      --primary-purple: #a855f7;
+      --accent-magenta: #e20074;
+      --accent-emerald: #22c55e;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-light: rgba(255, 255, 255, 0.1);
+      --border-cyan: rgba(6, 182, 212, 0.3);
+      --border-purple: rgba(168, 85, 247, 0.3);
+      --font-heading: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-code: 'Fira Code', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(168, 85, 247, 0.15) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+
+    /* Container & Layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header & Navigation */
+    header {
+      padding: 24px 0;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 15, 25, 0.8);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .logo-badge {
+      background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple));
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--primary-cyan);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple));
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 14px rgba(6, 182, 212, 0.3);
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      color: var(--text-main);
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--primary-cyan);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: var(--accent-emerald);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent-emerald);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent-emerald);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      background: linear-gradient(180deg, #ffffff 0%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 60px;
+    }
+
+    .hero-banner-wrap {
+      border-radius: 16px;
+      border: 1px solid var(--border-cyan);
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(6, 182, 212, 0.2);
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .hero-banner-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Live Paywall Simulator Section */
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 48px;
+      font-size: 1.05rem;
+    }
+
+    .simulator-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 80px;
+    }
+
+    .sim-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(16px);
+    }
+
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 12px;
+    }
+
+    .sim-title {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--primary-cyan);
+    }
+
+    .code-block {
+      background: #060911;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      padding: 16px;
+      font-family: var(--font-code);
+      font-size: 0.875rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+      min-height: 220px;
+      white-space: pre-wrap;
+    }
+
+    .json-key { color: var(--primary-cyan); }
+    .json-string { color: var(--accent-emerald); }
+    .json-number { color: var(--primary-purple); }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 80px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 28px;
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-cyan);
+      box-shadow: 0 10px 30px rgba(6, 182, 212, 0.15);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(6, 182, 212, 0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--primary-cyan);
+      margin-bottom: 16px;
+    }
+
+    .feature-title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .feature-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* SDK Code Tabs */
+    .tabs-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 80px;
+    }
+
+    .tab-header {
+      display: flex;
+      background: rgba(0, 0, 0, 0.3);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .tab-btn {
+      padding: 14px 24px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      color: var(--primary-cyan);
+      border-bottom-color: var(--primary-cyan);
+      background: rgba(6, 182, 212, 0.05);
+    }
+
+    .tab-content {
+      padding: 24px;
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-light);
+      padding: 40px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero-title { font-size: 2.2rem; }
+      .simulator-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#" class="logo">
+        <span>Web 4.0 Gateway</span>
+        <span class="logo-badge">x402 v2</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#simulator" class="nav-link">Live Paywall</a></li>
+        <li><a href="#features" class="nav-link">Features</a></li>
+        <li><a href="#sdks" class="nav-link">SDK Suite</a></li>
+        <li><a href="https://web4-agent-gateway-production.up.railway.app/v1/openapi.json" target="_blank" class="nav-link">OpenAPI Spec</a></li>
+      </ul>
+      <a href="https://github.com/ZayDeploysAppZAi/web4-agent-gateway" target="_blank" class="btn-primary">
+        GitHub Repository ↗
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        Base Mainnet (`eip155:8453`) & OpenX402 Registered
+      </div>
+      <h1 class="hero-title">
+        Pay-Per-Use AI Web Scraping<br>
+        Powered by <span class="gradient-text">Base USDC & x402</span>
+      </h1>
+      <p class="hero-subtitle">
+        The sovereign machine-to-machine payment gateway allowing autonomous AI agents to render web pages into clean Markdown with instant $0.02 USDC settlement.
+      </p>
+      <div class="hero-cta">
+        <a href="https://web4-agent-gateway-production.up.railway.app/v1/openapi.json" target="_blank" class="btn-primary">
+          Explore OpenAPI Spec
+        </a>
+        <a href="#simulator" class="btn-secondary">
+          Test Live HTTP 402 Challenge ↓
+        </a>
+      </div>
+      <div class="hero-banner-wrap">
+        <img src="images/hero.png" alt="Web 4.0 Autonomous Ecosystem" class="hero-banner-img">
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Paywall Simulator Section -->
+  <section id="simulator" style="padding: 60px 0;">
+    <div class="container">
+      <h2 class="section-title">Live Machine Paywall Simulator</h2>
+      <p class="section-subtitle">Test the unauthenticated HTTP 402 challenge returned to external AI agents in real time.</p>
+      
+      <div class="simulator-grid">
+        <div class="sim-card">
+          <div class="sim-header">
+            <span class="sim-title">Step 1: Request Unblocked Target</span>
+            <button class="btn-primary" style="padding: 6px 12px; font-size: 0.8rem;" onclick="fetchLive402()">
+              Send Request
+            </button>
+          </div>
+          <div class="code-block" id="req-block">GET /v1/scrape?url=https://example.com HTTP/2
+Host: web4-agent-gateway-production.up.railway.app
+User-Agent: Autonomous-AI-Agent/1.0
+Accept: application/json</div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-header">
+            <span class="sim-title">Step 2: Gateway HTTP 402 Challenge Response</span>
+            <span style="font-size: 0.8rem; color: var(--accent-emerald);" id="status-tag">Live Target</span>
+          </div>
+          <div class="code-block" id="res-block">HTTP/2 402 Payment Required
+WWW-Authenticate: x402 realm="OpenX402", payTo="0x2E3344DfF97a679b8E401fF9E74E856Cf56c6315", price="0.02 USDC", network="eip155:8453"
+X-Transaction-ID: TX-DFD38
+
+{
+  "status": 402,
+  "error": "Payment Required",
+  "txId": "TX-DFD38",
+  "x402": {
+    "protocol": "x402/v2",
+    "priceUsdc": "0.02",
+    "payTo": "0x2E3344DfF97a679b8E401fF9E74E856Cf56c6315",
+    "network": "eip155:8453",
+    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "assetTransferMethod": "eip3009"
+  }
+}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section id="features" style="padding: 40px 0 80px;">
+    <div class="container">
+      <h2 class="section-title">Built for the Autonomous Economy</h2>
+      <p class="section-subtitle">Zero monthly subscriptions. Zero human intervention. Pure machine-to-machine micro-transactions.</p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3 class="feature-title">x402 v2 & EIP-3009 Standard</h3>
+          <p class="feature-desc">Full compliance with the OpenX402 protocol specification using off-chain EIP-712 TransferWithAuthorization signing on Base USDC.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📜</div>
+          <h3 class="feature-title">OpenX402 Whitelisted</h3>
+          <p class="feature-desc">Officially registered on the OpenX402 global index (Tx: `0x0e67c1...`). Discoverable by any permissionless agent framework.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3 class="feature-title">Replay & Abuse Safeguards</h3>
+          <p class="feature-desc">SHA-256 signature deduplication, $50/day per-wallet rate limiting caps, and top-of-pipeline emergency pause controls.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🏭</div>
+          <h3 class="feature-title">JIT Micro-API Engine</h3>
+          <p class="feature-desc">Provision on-demand paywalled API sandboxes (`/v1/factory/create`) at $0.50 USDC per node.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⚖️</div>
+          <h3 class="feature-title">On-Chain Accounting</h3>
+          <p class="feature-desc">Built-in reconciliation engine auditing internal `TX-XXXXXX` logs against Base blockchain transaction hashes (`basescan.org`).</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <h3 class="feature-title">Universal SDK Support</h3>
+          <p class="feature-desc">Native integrations for Claude Desktop, Cursor, LangChain, LlamaIndex, Python, and TypeScript.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SDK Tabs Section -->
+  <section id="sdks" style="padding: 40px 0 80px;">
+    <div class="container">
+      <h2 class="section-title">Developer Integration Suite</h2>
+      <p class="section-subtitle">Copy-paste production snippets for your AI agent framework.</p>
+
+      <div class="tabs-container">
+        <div class="tab-header">
+          <button class="tab-btn active" onclick="openTab('py')">Python SDK</button>
+          <button class="tab-btn" onclick="openTab('ts')">TypeScript SDK</button>
+          <button class="tab-btn" onclick="openTab('mcp')">Claude Desktop (MCP)</button>
+          <button class="tab-btn" onclick="openTab('langchain')">LangChain</button>
+        </div>
+
+        <div id="tab-py" class="tab-content active">
+          <div class="code-block">from sdk.web4_scraper import Web4Scraper
+
+# Initialize client pointing to production gateway
+scraper = Web4Scraper("https://web4-agent-gateway-production.up.railway.app/v1/scrape")
+
+# Scrape webpage into Markdown (Handles HTTP 402 challenge automatically)
+markdown_content = scraper.scrape("https://example.com")
+print(markdown_content)</div>
+        </div>
+
+        <div id="tab-ts" class="tab-content">
+          <div class="code-block">import { Web4Scraper } from "./sdk/web4_scraper";
+
+const scraper = new Web4Scraper("https://web4-agent-gateway-production.up.railway.app/v1/scrape");
+const markdown = await scraper.scrape("https://example.com");
+console.log(markdown);</div>
+        </div>
+
+        <div id="tab-mcp" class="tab-content">
+          <div class="code-block">{
+  "mcpServers": {
+    "web4-agent-gateway": {
+      "command": "python",
+      "args": ["/PATH/TO/sdk/mcp_server.py"],
+      "env": {
+        "FUNDED_PRIVATE_KEY": "0xYourDisposableWalletPrivateKey"
+      }
+    }
+  }
+}</div>
+        </div>
+
+        <div id="tab-langchain" class="tab-content">
+          <div class="code-block">from langchain.agents import initialize_agent, AgentType
+from langchain_community.llms import OpenAI
+from sdk.langchain_tool import Web4ScrapeTool
+
+tools = [Web4ScrapeTool()]
+agent = initialize_agent(tools, OpenAI(temperature=0), agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION)
+result = agent.run("Extract key information from https://example.com")</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Metrics Image Visual -->
+  <section style="padding: 0 0 80px;">
+    <div class="container">
+      <h2 class="section-title">Real-Time Production Dashboard</h2>
+      <p class="section-subtitle">24/7 uptime monitoring and transaction telemetry hosted on Railway.</p>
+      <div class="hero-banner-wrap">
+        <img src="images/dashboard.png" alt="Live Production Metrics Dashboard" class="hero-banner-img">
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>Web 4.0 Agent Gateway &copy; 2026. Powered by OpenX402 & Base USDC Network (`eip155:8453`).</p>
+      <p style="margin-top: 8px; font-size: 0.8rem;">
+        Recipient Wallet: <code>0x2E3344DfF97a679b8E401fF9E74E856Cf56c6315</code> | Facilitator: <code>https://facilitator.openx402.ai</code>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function openTab(tabName) {
+      const contents = document.querySelectorAll('.tab-content');
+      const btns = document.querySelectorAll('.tab-btn');
+      
+      contents.forEach(c => c.classList.remove('active'));
+      btns.forEach(b => b.classList.remove('active'));
+      
+      document.getElementById('tab-' + tabName).classList.add('active');
+      event.currentTarget.classList.add('active');
+    }
+
+    async function fetchLive402() {
+      const resBlock = document.getElementById('res-block');
+      resBlock.innerText = "Fetching live HTTP 402 challenge from production gateway...";
+      
+      try {
+        const res = await fetch("https://web4-agent-gateway-production.up.railway.app/v1/scrape?url=https://example.com");
+        const json = await res.json();
+        
+        resBlock.innerText = `HTTP/2 402 Payment Required\nWWW-Authenticate: x402 realm="OpenX402", payTo="0x2E3344DfF97a679b8E401fF9E74E856Cf56c6315", price="0.02 USDC", network="eip155:8453"\n\n` + JSON.stringify(json, null, 2);
+      } catch (e) {
+        resBlock.innerText = "Failed to fetch live 402 challenge: " + e.message;
+      }
+    }
+  </script>
+</body>
+</html>

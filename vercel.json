@@ -2,6 +2,10 @@
   "version": 2,
   "name": "web4-agent-gateway-landing",
   "cleanUrls": true,
+  "routes": [
+    { "src": "/images/(.*)", "dest": "/public/images/$1" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
